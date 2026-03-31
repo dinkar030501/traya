@@ -1,0 +1,72 @@
+{
+  "questions": [
+    {
+      "id": "q_gender",
+      "type": "single-choice",
+      "title": "What is your biological sex?",
+      "options": [
+        { "id": "opt_m", "label": "Male", "value": "male" },
+        { "id": "opt_f", "label": "Female", "value": "female" }
+      ]
+    },
+    {
+      "id": "q_stress",
+      "type": "single-choice",
+      "title": "How would you rate your daily stress levels?",
+      "illustration": "https://placehold.co/600x400/10b981/white?text=Stress+Analysis",
+      "options": [
+        { "id": "opt_s_low", "label": "Low", "value": "low" },
+        { "id": "opt_s_med", "label": "Moderate", "value": "moderate" },
+        {
+          "id": "opt_s_high",
+          "label": "High",
+          "value": "high",
+          "tags": ["high_stress"]
+        }
+      ]
+    },
+    {
+      "id": "q_sleep_pattern",
+      "type": "single-choice",
+      "title": "You mentioned high stress. How many hours do you typically sleep?",
+      "conditions": {
+        "requiresAnyTag": ["high_stress"]
+      },
+      "options": [
+        { "id": "opt_sl_less_5", "label": "Less than 5 hours", "value": "<5" },
+        { "id": "opt_sl_5_7", "label": "5-7 hours", "value": "5-7" },
+        { "id": "opt_sl_more_7", "label": "More than 7 hours", "value": ">7" }
+      ]
+    },
+    {
+      "id": "q_hair_loss_type",
+      "type": "multi-select",
+      "title": "Which of these best describes your hair loss?",
+      "description": "Select all that apply.",
+      "options": [
+        {
+          "id": "opt_hl_receding",
+          "label": "Receding hairline",
+          "value": "receding"
+        },
+        {
+          "id": "opt_hl_thinning",
+          "label": "Overall thinning",
+          "value": "thinning"
+        },
+        {
+          "id": "opt_hl_patches",
+          "label": "Bald patches",
+          "value": "patches",
+          "tags": ["autoimmune_suspect"]
+        }
+      ]
+    },
+    {
+      "id": "q_scalp_photo",
+      "type": "image-upload",
+      "title": "Please upload a photo of your scalp to help us diagnose better.",
+      "description": "Ensure the lighting is clear."
+    }
+  ]
+}
